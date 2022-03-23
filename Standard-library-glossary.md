@@ -1,3 +1,55 @@
+# Table of contents
+* [Numbers](#numbers)
+* [Strings](#strings)
+* [Registers](#registers)
+* [Instruction mnemonics](#instruction-mnemonics)
+  * [Intra-number](#intra-number)
+  * [Arithmetic](#arithmetic)
+  * [IO](#io)
+  * [Logic and Conditional statements](#logic-and-conditional-statements)
+  * [Stack control](#stack-control)
+  * [Statefiles](#statefiles)
+
+Arguments are either registers or numbers.\
+The notation of both inputs and outputs is little-endian by default, opposite of what is standard in english. Should one desire it any different, endianness can be changed (see the `set` mnemonic and `endian` register).
+
+# Numbers
+Numbers can be of any length, and must be a set of decimal digits that may be interrupted by spaces. To input the sign of a number, a minus sign (`-`) can be placed at the end. The default is positive.\
+Some examples:\
+`314159265358979`,\
+`310771-`, `00003 -`,\
+`000 000 1`\
+Once again, the notation is little-endian by default, so `00003` is thirty thousand. The place of the sign does not change in the different endiannesses, so in big endian notation mode, `-177013` will not be recognized and should be `177013-`.\
+The `+` character is for quaternions, but those are currently work in process.\
+When a number is printed to the console, it has spaces between the digits.
+
+# Strings
+A string is internally the same as a number, so it is possible to save them to registers and such. However, instead of 0-9, every digit is ASCII encoded, so arithmetic operations preform on strings what C devs would call 'Undefined Behaviour'.\
+Inputting a string is done by starting with a double quote character (`"`), then typing the desired string, and closing it again with a double quote character.\
+These are the supported escaped characters:\
+`\0`, `\r`, `\n`, `\\`,  `\"`\
+Some examples of strings:\
+`"Hello world!\n"`,\
+`"I am using a DOS system...\r\n"`,\
+`"This is a null-terminated string.\0"`\
+`"A popular quote:\n\"Awawawaw\""`
+
+# Registers
+Registers are effectively built-in variables.
+|Register|Length  |Can be changed (with effect)|Description|
+|--------|--------|----------------------------|-----------|
+|`gr1`, `gr2`, `gr3`, `gr4`|variable|yes|The general purpose registers, intended for storing and modifying numbers.|
+|`ans`   |variable|yes(-ish)|Contains the number/string that was returned by the previous statement. Does not work in scripting mode.|
+|`ir`    |variable|yes|The index register, intended for keeping track of continuously incremented (or decremented) numbers in loops.|
+|`inplen`|variable|yes|Holds the maximum length of user input.|
+|`endian`|1       |yes|Holds the endianness, 0 for little endian, 1 for big endian.|
+|`stacsz`|variable|yes|Holds the size of the both the main and return stack, note that both stacks will be cleared if this register is re-set.|
+|`mstptr`|variable|no |Holds the main stack pointer. As the main stack grows, this number goes to zero.|
+|`rstptr`|variable|no |Holds the return stack pointer. As the return stack grows, this number goes to zero.|
+|`time`  |variable|no |Contains the amount of seconds the previous statement took to execute.|
+|`flag`  |1       |yes(-ish)|Contains the result of the comparison instructions `cmp` and `scmp`.|
+|`loop`  |1       |yes|Holds either a `1` or `0`. Scripts loop if the register is `1` at the end of the script.|
+
 # Instruction mnemonics
 The first thing in a statement is always the instruction mnemonic (first column). The result of an operation (fourth column) is stored in the first argument (if it is a register), unless stated otherwise.\
 The second column gives the syntax with expected 'types' for its corresponding instruction mnemonic. The types are:\
