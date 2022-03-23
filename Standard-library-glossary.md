@@ -20,7 +20,7 @@ Some examples:\
 `310771-`, `00003 -`,\
 `000 000 1`\
 Once again, the notation is little-endian by default, so `00003` is thirty thousand. The place of the sign does not change in the different endiannesses, so in big endian notation mode, `-177013` will not be recognized and should be `177013-`.\
-The `+` character is for quaternions, but those are currently work in process.\
+[The `+` character is for quaternions.](/Quaternion-library-glossary)
 When a number is printed to the console, it has spaces between the digits.
 
 # Strings
