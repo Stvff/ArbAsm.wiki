@@ -30,16 +30,17 @@ A string is internally the same as a number, so it is possible to save them to r
 Inputting a string is done by starting with a double quote character (`"`), then typing the desired string, and closing it again with a double quote character.\
 These are the supported escaped characters:
 
-|`\0`|`NUL`, Null char|
-|`\a`|`BEL`, Bell|
-|`\b`|`BS`, Backspace|
-|`\t`|`HT`, Horizontal Tab|
-|`\v`|`VT`, Vertical Tab|
-|`\f`|`FF`, Form Feed|
+|----|---------------------|
+|`\0`|`NUL`, Null char     |
+|`\a`|`BEL`, Bell          |
+|`\b`|`BS`, Backspace      |
+|`\t`|`HT`, Horizontal Tab |
+|`\v`|`VT`, Vertical Tab   |
+|`\f`|`FF`, Form Feed      |
 |`\r`|`CR`, Carriage Return|
-|`\n`|`LF`, Line Feed|
-|`\\`|Backslash|
-|`\"`|Quotation marks|
+|`\n`|`LF`, Line Feed      |
+|`\\`|Backslash            |
+|`\"`|Quotation marks      |
 
 Some examples of strings:\
 `"Hello world!\n"`,\
