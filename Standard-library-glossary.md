@@ -58,15 +58,15 @@ Registers are effectively built-in variables.
 |`ir`    |variable|yes|The index register, intended for keeping track of continuously incremented (or decremented) numbers in loops.|
 |`inplen`|variable|yes|Holds the maximum length of user input.|
 |`endian`|1       |yes|Holds the endianness, 0 for little endian, 1 for big endian.|
+|`decip` |variable|yes|Holds the position of the decimal pointer that the multiply and divide instructions will take into account.|
+|`path`  |variable|yes|Holds the path that the `prun` instruction refers to. Initialised as `"./"`.|
 |`stacsz`|variable|yes|Holds the size of the both the main and return stack, note that both stacks will be cleared if this register is re-set.|
 |`mstptr`|variable|no |Holds the main stack pointer. As the main stack grows, this number goes to zero.|
 |`rstptr`|variable|no |Holds the return stack pointer. As the return stack grows, this number goes to zero.|
-|`decip` |variable|yes|Holds the position of the decimal pointer that the multiply and divide instructions will take into account.|
 |`ptime` |variable|no |Contains the amount of seconds the previous statement took to execute.|
 |`time`  |10      |no |Contains the unix epoch at the time of calling.|
 |`flag`  |1       |yes(-ish)|Contains the result of the comparison instructions `cmp` and `scmp`.|
 |`loop`  |1       |yes|Holds either a `1` or `0`. Scripts loop if the register is `1` at the end of the script.|
-|`path`  |variable|yes|Holds the path that the `prun` instruction refers to. Initialised as `"./"`.|
 
 # Instruction mnemonics
 The first thing in a statement is always the instruction mnemonic (first column). The result of an operation (fourth column) is stored in the first argument (if it is a register), unless stated otherwise.\
