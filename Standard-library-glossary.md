@@ -3,11 +3,13 @@
 * [Strings](#strings)
 * [Registers](#registers)
 * [Instruction mnemonics](#instruction-mnemonics)
-  * [Intra-number](#intra-number)
+  * [General Purpose](#general-purpose)
   * [Arithmetic](#arithmetic)
   * [IO](#io)
   * [Logic and Conditional statements](#logic-and-conditional-statements)
   * [Stack control](#stack-control)
+  * [ASCII-specific](#ascii-specific)
+  * [Miscellaneous](#miscellaneous)
   * [Statefiles](#statefiles)
 
 Arguments are either registers or numbers.\
@@ -26,29 +28,44 @@ When a number is printed to the console, it has spaces between the digits.
 # Strings
 A string is internally the same as a number, so it is possible to save them to registers and such. However, instead of 0-9, every digit is ASCII encoded, so arithmetic operations preform on strings what C devs would call 'Undefined Behaviour'.\
 Inputting a string is done by starting with a double quote character (`"`), then typing the desired string, and closing it again with a double quote character.\
-These are the supported escaped characters:\
-`\0`, `\r`, `\n`, `\\`,  `\"`\
+These are the supported escaped characters:
+
+|`\0`|`NUL`, Null char|
+|`\a`|`BEL`, Bell|
+|`\b`|`BS`, Backspace|
+|`\t`|`HT`, Horizontal Tab|
+|`\v`|`VT`, Vertical Tab|
+|`\f`|`FF`, Form Feed|
+|`\r`|`CR`, Carriage Return|
+|`\n`|`LF`, Line Feed|
+|`\\`|Backslash|
+|`\"`|Quotation marks|
+
 Some examples of strings:\
 `"Hello world!\n"`,\
 `"I am using a DOS system...\r\n"`,\
 `"This is a null-terminated string.\0"`\
-`"A popular quote:\n\"Awawawaw\""`
+`"A popular quote:\n\"Awawawaw\""`\
+`"Boop\a"`
 
 # Registers
 Registers are effectively built-in variables.
 |Register|Length  |Can be changed (with effect)|Description|
 |--------|--------|----------------------------|-----------|
 |`gr1`, `gr2`, `gr3`, `gr4`|variable|yes|The general purpose registers, intended for storing and modifying numbers.|
-|`ans`   |variable|yes(-ish)|Contains the number/string that was returned by the previous statement. Does not work in scripting mode.|
+|`ans`   |variable|yes(-ish)|Contains the number/string that was returned by the previous statement in command line mode.|
 |`ir`    |variable|yes|The index register, intended for keeping track of continuously incremented (or decremented) numbers in loops.|
 |`inplen`|variable|yes|Holds the maximum length of user input.|
 |`endian`|1       |yes|Holds the endianness, 0 for little endian, 1 for big endian.|
 |`stacsz`|variable|yes|Holds the size of the both the main and return stack, note that both stacks will be cleared if this register is re-set.|
 |`mstptr`|variable|no |Holds the main stack pointer. As the main stack grows, this number goes to zero.|
 |`rstptr`|variable|no |Holds the return stack pointer. As the return stack grows, this number goes to zero.|
-|`time`  |variable|no |Contains the amount of seconds the previous statement took to execute.|
+|`decip` |variable|yes|Holds the position of the decimal pointer that the multiply and divide instructions will take into account.|
+|`ptime` |variable|no |Contains the amount of seconds the previous statement took to execute.|
+|`time`  |10      |no |Contains the unix epoch at the time of calling.|
 |`flag`  |1       |yes(-ish)|Contains the result of the comparison instructions `cmp` and `scmp`.|
 |`loop`  |1       |yes|Holds either a `1` or `0`. Scripts loop if the register is `1` at the end of the script.|
+|`path`  |variable|yes|Holds the path that the `prun` instruction refers to. Initialised as `"./"`.|
 
 # Instruction mnemonics
 The first thing in a statement is always the instruction mnemonic (first column). The result of an operation (fourth column) is stored in the first argument (if it is a register), unless stated otherwise.\
@@ -59,18 +76,21 @@ The second column gives the syntax with expected 'types' for its corresponding i
 
 If one of the arguments is expected to be a number or string, a register can always be substituted, unlike if an argument is expected to be a register, in which case replacing it with a number or string results in a no-op, or Undefined Behaviour.
 
-## Intra-number
+## General purpose
 |Mnemonic|Syntax             |Name and description|Returns|
 |--------|-------------------|--------------------|-------|
 |`set`   |`<r>, <n/s>`       |Set. Sets the first argument as the second argument|The second argument|
 |`dget`  |`<n/s>, <n>, <n/s>`|Digit get. Gets, from the first argument, the digit at the index given by the second argument, saving it to the third argument.|The selected digit|
-|`dset`  |`<r>, <s>, <n/s>`  |Digit set. Sets, in the first argument, the digit at the index given by the second argument to the first digit of the third argument.|The first argument with one changed digit|
-|`len`   |`<n/s>, <r>`       |Length. Gets the length of the first argument and stores the it the second argument|The length of the first argument|
-|`rot`   |`<n/s>, <s>`       |Rotate. Rotates the first argument by the second argument.|The rotated argument|
-|`shf`   |`<n/s>, <s>`       |Shift. Arithmetically shifts (base 10) the first argument by the second argument.|The shifted argument|
+|`dset`  |`<r>, <n>, <n/s>`  |Digit set. Sets, in the first argument, the digit at the index given by the second argument to the first digit of the third argument.|The first argument with one changed digit|
+|`len`   |`<n/s>, <r>`       |Length. Gets the length of the first argument and stores it in the second argument|The length of the first argument|
+|`rot`   |`<n/s>, <n>`       |Rotate. Rotates the first argument by the second argument.|The rotated argument|
+|`shf`   |`<n/s>, <n>`       |Shift. Arithmetically shifts (base 10) the first argument by the second argument.|The shifted argument|
 |`rev`   |`<n/s>`            |Reverse. Reverses the first argument.|The reversed argument|
-|`sel`   |`<n/s>, <s>, <s>`  |Selection. Selects a region of the first argument, starting at the index given by the second argument and ending at the index given by the third argument.|The selected region|
+|`trun`  |`<n/s>`            |Truncate. Truncates trailing zero's (which are leading in big endian).|The truncated argument|
 |`app`   |`<n/s>, <n/s>`     |Append. Appends the second argument to the end (so at the side of the most significant digits) of the first argument.|The second argument appended to the first|
+|`sel`   |`<n>, <n/s>, <n>`  |Selection. Selects a region of the second argument, starting at the index given by the third argument and of length given by the first argument.|The selected region|
+|`cut`   |`<n/s>, <n>, <n>`  |Cut. Cuts a region from the first argument, starting at the index given by the second argument and ending at the index given by the third argument.|The region that was cut out|
+|`ins`   |`<n/s>, <n/s>, <n>`|Insert. Overwrites the first argument, starting at the third argument, with the first argument.|The overwritten first argument|
 |        |`*****************`|||
 
 ## Arithmetic
@@ -88,13 +108,13 @@ If one of the arguments is expected to be a number or string, a register can alw
 ## IO
 |Mnemonic|Syntax         |Name and description|Returns|
 |--------|---------------|--------------------|-------|
-|`print` |`<n/s>`        |Print. Prints the first argument to the console, starting a new line afterwards. It attempts to correctly guess the type and prints it accordingly.|The first argument|
+|`print` |`<n/s>`        |Print. Prints the first argument to the console, starting a new line afterwards, copying the argument to the `ans` register. It attempts to correctly guess the type and prints it accordingly.|The first argument|
 |`nprint`|`<n>`          |Number print. Prints the first argument as a number, not starting a new line afterwards.|The first argument|
 |`sprint`|`<s>`          |String print. Prints the first argument as string, not automatically starting a new line afterwards.|The first argument|
 |`input` |`<r>`          |Input. Pauses the program to read user input, as number or string.|The number inputted by the user|
 |`sinput`|`<r>`          |String input. Pauses the program to read user input, as direct keyboard inputs.|The user input, as string|
-|`fread` |`<r>, <s>, <n>`|File read. Reads a section from the file of which the path is given by the second argument, starting at the position given by the third argument. The length of the read section is equal to the length of the first argument.|The selected section from the file, as string|
-|`fwrite`|`<r>, <s>, <n>`|File write. Writes the first argument as ASCII string to the file of which the path is given by the second argument, starting at the position given by the third argument. If the third argument is negative, it first truncates the designated file.|The first argument, as string|
+|`fread` |`<n>, <s>, <n>`|File read. Reads a section from the file to which the path is given by the second argument, starting at the position given by the third argument. The length of the read section is equal to the length of the first argument.|The selected section from the file, as string|
+|`fwrite`|`<n>, <s>, <n>`|File write. Writes the first argument as ASCII string to the file to which the path is given by the second argument, starting at the position given by the third argument. If the third argument is negative, it first truncates the designated file.|The first argument, as string|
 |        |`*************`|||
 
 ## Logic and Conditional statements
@@ -113,11 +133,26 @@ There are two stacks: The main stack and the return stack. The main stack is mea
 |`push`  |`<n/s>`|Push. Pushes the first argument onto the main stack.|The first argument|
 |`pop`   |`<n/s>`|Pop. Pops the number on top of the main stack into the first argument.|The number that was popped|
 |`peek`  |`<r>`  |Peek. Copies the number on top of the main stack into the first argument|The number on top of the main stack|
-|`flip`  |       |Flip. Pops the number on top of the main stack and pushes it onto the return stack.|The number that was popped and pushed|
-|`ret`   |       |Return. Pops the number on top of the return stack and pushes (returns) it onto the main stack.|The number that was popped and pushed|
+|`flip`  |`<n>`  |Flip. Pops the number on top of the main stack and pushes it onto the return stack. Does this once by default, but first argument amount of times if designated.|The number that was popped and pushed|
+|`ret`   |`<n>`  |Return. Pops the number on top of the return stack and pushes (returns) it onto the main stack. Does this once by default, but first argument amount of times if designated.|The number that was popped and pushed|
+
+## ASCII-specific
+|Mnemonic|Syntax    |Name and description|Returns|
+|--------|----------|--------------------|-------|
+|`cton`  |`<s>, <n>`|Character to number. Takes the character at the the index given by the second argument and converts it into its decimal representation.|The three-digit decimal representation| 
+|`ntoc`  |`<n>`     |Number to character. Takes the first three digits of the first argument and converts it to the ASCII character that they represent.|The ASCII character|
+|        |`********`|||
+
+## Miscellaneous
+|Mnemonic|Syntax    |Name and description|Returns|
+|--------|----------|--------------------|-------|
+|`run`   |`<s>`     |Run. Runs the script the path to which is given by the first argument.||
+|`prun`  |`<s>`     |Path run. Temporarily appends the first argument to the `path` register and takes that as the path to the script, then runs that script.||
+|`rand`  |`<r>, <n>`|Random. Generates the second argument amount of random digits|The set of random digits|
+|        |`********`|||
 
 ## Statefiles
-A statefile has the `.aal` extension, and is a binary file that contains the state of the registers and stacks at the time it was made.
+A statefile has the `.aal` extension by convention, and is a binary file that contains the state of the registers and stacks at the time it was made.
 |Mnemonic|Syntax |Name and description|Returns|
 |--------|-------|--------------------|-------|
 |`SAVE`  |`<s>`  |Save. Saves the state of the registers and stacks to the file of which the path is given by the first argument. Creates the file if it does not exist, and overwrites it if the file does exist||
