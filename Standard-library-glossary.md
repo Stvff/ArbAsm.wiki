@@ -29,7 +29,7 @@ When a number is printed to the console, it has spaces between the digits.
 A string is internally the same as a number, so it is possible to save them to registers and such. However, instead of 0-9, every digit is ASCII encoded, so arithmetic operations preform on strings what C devs would call 'Undefined Behaviour'.\
 Inputting a string is done by starting with a double quote character (`"`), then typing the desired string, and closing it again with a double quote character.\
 These are the supported escaped characters:
-
+|Character|ASCII| 
 |----|---------------------|
 |`\0`|`NUL`, Null char     |
 |`\a`|`BEL`, Bell          |
