@@ -116,6 +116,7 @@ If one of the arguments is expected to be a number or string, a register can alw
 |`sinput`|`<r>`          |String input. Pauses the program to read user input, as direct keyboard inputs.|The user input, as string|
 |`fread` |`<n>, <s>, <n>`|File read. Reads a section from the file to which the path is given by the second argument, starting at the position given by the third argument. The length of the read section is equal to the length of the first argument.|The selected section from the file, as string|
 |`fwrite`|`<n>, <s>, <n>`|File write. Writes the first argument as ASCII string to the file to which the path is given by the second argument, starting at the position given by the third argument. If the third argument is negative, it first truncates the designated file.|The first argument, as string|
+|`flen`  |`<n/s>, <r>`   |File length. Gets the length of the file to which the path is given by the first argument and stores it in the second argument|The length of the designated file|
 |        |`*************`|||
 
 ## Logic and Conditional statements
