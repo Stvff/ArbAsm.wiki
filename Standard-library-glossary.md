@@ -125,6 +125,7 @@ If one of the arguments is expected to be a number or string, a register can alw
 |`cmp`   |`<n>, <n>`   |Signed compare. Compares the two arguments. Stores the result in the `flag` register.|`0` if the arguments are equal, `1` if the first argument is the largest, `2` if the second argument is the largest.|
 |`ucmp`  |`<n>, <n>`   |Unsigned compare. Compares the two arguments as if they were unsigned. Stores the result in the `flag` register.|`0` if the arguments are equal, `1` if the first argument is the largest, `2` if the second argument is the largest.|
 |`Ce`    |`<statement>`|Condition equal. Preforms the statement that follows it when the `flag` register is `0`.|Nothing or the result of the statement|
+|`Cn`    |`<statement>`|Condition not equal. Preforms the statement that follows it when the `flag` register is not `0`.|Nothing or the result of the statement|
 |`Cg`    |`<statement>`|Condition greater. Preforms the statement that follows it when the `flag` register is `1`.|Nothing or the result of the statement|
 |`Cs`    |`<statement>`|Condition smaller. Preforms the statement that follows it when the `flag` register is `2`.|Nothing or the result of the statement|
 
