@@ -28,7 +28,7 @@ Some examples:\
 `310771-`, `00003 -`,\
 `000 000 1`\
 Once again, the notation is little-endian by default, so `00003` is thirty thousand. The place of the sign does not change in the different endiannesses, so in big endian notation mode, `-177013` will not be recognized and should be `177013-`.\
-[The `+` character is for quaternions](../Quaternion-library-glossary.md).
+[The `+` character is for quaternions](./Quaternion-library-glossary.md).
 When a number is printed to the console, it has spaces between the digits.
 
 # Strings
@@ -207,4 +207,4 @@ It can be used in any place where a number, string or register can be used, sinc
 Regarding the indexing used, `$0` is the base of the stack, where `mstptr` is equal to `stacsz`, and `$stacsz` is the very end of the stack, where `mstptr` is equal to zero (and the stack is full).\
 At least, that all is the case if `offset` is untouched. Stack references are made relative to `offset`, which is initialised as `stacsz`.\
 When `offset` is set to `mstptr`, `$0` points to the top of the stack, and `$1-` to the element right underneath it. If another element is then pushed on the stack, it can be referenced with `$1`.\
-More info about this, and more elaboration regarding the stacks can be found [here](../Working-with-the-stack.md).
+More info about this, and more elaboration regarding the stacks can be found [here](./Working-with-the-stack.md).
