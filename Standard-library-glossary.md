@@ -185,6 +185,7 @@ There are two stacks: The main stack and the return stack. The main stack is mea
 |`jmp`   |`<s>, <r>`|Jump       |Jumps to the label given by the second argument, saving the address of the next line in the second argument.|The address of the next line|
 |`rjmp`  |`<n>, <r>`|Return jump|(unrelated to the `ret` stack instruction) Jumps to the address given by the first argument, saving the address of the next line in the second argument|The address of the next line|
 |`rmr`   |`<r>`     |Remember   |Saves the address of the next line to the first argument.|The address of the next line|
+|        |`********`|||
 
 ## Miscellaneous
 |Mnemonic|Syntax    |Name  |Description|Returns|
