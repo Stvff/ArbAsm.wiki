@@ -28,7 +28,7 @@ Some examples:\
 `310771-`, `00003 -`,\
 `000 000 1`\
 Once again, the notation is little-endian by default, so `00003` is thirty thousand. The place of the sign does not change in the different endiannesses, so in big endian notation mode, `-177013` will not be recognized and should be `177013-`.\
-[The `+` character is for quaternions](../Quaternion-library-glossary).
+[The `+` character is for quaternions](../Quaternion-library-glossary.md).
 When a number is printed to the console, it has spaces between the digits.
 
 # Strings
@@ -56,10 +56,10 @@ Some examples of strings:\
 `"Boop\a"`
 
 # Labels
-A label starts at the beginning of a line, with `:`, is alphanumeric (a-zA-z0-9) and can not be more than 10 characters. Some examples:
+A label starts at the beginning of a line, with `:`, is alphanumeric (a-zA-z0-9) and can not be more than 10 characters. Some examples:\
 `:L0`\
 `:loop1`\
-`:END`
+`:END`\
 These are all tokenized when a script is run, and can later be jumped to with `jmp`. Other than this, they are ignored at runtime.
 
 # Registers
@@ -204,7 +204,7 @@ Using `$`, any element on the main stack can be referenced directly (if the to-b
 Its syntax is:\
 `$<n>`\
 It can be used in any place where a number, string or register can be used, since it is substituted by, and points to, whatever element is on the stack at the referenced point.\
-Regarding the indexing used, `$0` is the base of the stack, where `mstptr` is equal to `stacsz`, and `$stacsz` is the very end of the stack, where `mstptr` is equal to zero (and the stack is full).
-At least, that all is the case if `offset` is untouched. Stack references are made relative to `offset`, which is initialised as `stacsz`.
+Regarding the indexing used, `$0` is the base of the stack, where `mstptr` is equal to `stacsz`, and `$stacsz` is the very end of the stack, where `mstptr` is equal to zero (and the stack is full).\
+At least, that all is the case if `offset` is untouched. Stack references are made relative to `offset`, which is initialised as `stacsz`.\
 When `offset` is set to `mstptr`, `$0` points to the top of the stack, and `$1-` to the element right underneath it. If another element is then pushed on the stack, it can be referenced with `$1`.\
-More info about this, and more elaboration regarding the stacks can be found [here](../Working-with-the-stack).
+More info about this, and more elaboration regarding the stacks can be found [here](../Working-with-the-stack.md).
