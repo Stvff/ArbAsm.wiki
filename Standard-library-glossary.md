@@ -130,6 +130,7 @@ If one of the arguments is expected to be a number or string, a register can alw
 |`dec`   |`<n>`          |Decrement     |Decrements the first argument by 1.|The decremented argument|
 |`add`   |`<n>, <n>`     |Addition      |Adds the two arguments together.|The sum of the arguments|
 |`sub`   |`<n>, <n>`     |Subtraction   |Subtracts the second argument from the first argument.|The first argument minus the second argument|
+|`rsub`  |`<n>, <n>`     |Reversed subtraction|Subtracts the second argument from the first argument, storing the result in the second argument.|The first argument minus the second argument|
 |`mul`   |`<n>, <n>`     |Multiplication|Multiplies the two arguments together.|The product of the two arguments|
 |`div`   |`<n>, <n>, <r>`|Division      |Divides (integer division) the first argument by the second argument, storing the remainder in the third argument|The first argument divided by the second argument|
 |`mod`   |`<n>, <n>, <r>`|Modulo        |Preforms a modulo operation where the second argument is the modulus, storing the division of the first argument by the second argument in the third argument|The remainder of the first argument divided by the second argument|
